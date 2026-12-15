@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -21,3 +21,7 @@ jobs:
           python3 -m http.server 8765 > /tmp/whosent-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/whosent.html >/dev/null && break; sleep 1; done
           node tests/whosent-browser.mjs
+      - name: Smoke test deployed Christmas site (separate from local)
+        env:
+          WHOSENT_BASE: https://rpdautomations.onrender.com/
+        run: node tests/whosent-browser.mjs
