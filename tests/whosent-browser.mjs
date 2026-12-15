@@ -1,0 +1,32 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+const base=process.env.WHOSENT_BASE || 'http://127.0.0.1:8765/';
+const browser=await chromium.launch({headless:true});
+try {
+const page=await browser.newPage({viewport:{width:375,height:812},isMobile:true,hasTouch:true});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(base+'whosent.html?card=friend');
+assert.match(await page.locator('#clue').innerText(),/Clue 1/);
+await page.locator('#guess').fill('AAAA');await page.locator('#guessForm button').click();
+assert.equal(await page.locator('.tile.exact').count(),1);
+assert.equal(await page.locator('.tile.near').count(),0);
+await page.locator('#next').click();assert.match(await page.locator('#clue').innerText(),/Clue 2/);
+await page.locator('#skip').click();assert.match(await page.locator('#sender').innerText(),/Alex/);assert(await page.locator('#gift').isVisible());
+assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await page.goto(base+'whosent.html?create=1');
+await page.locator('#template').selectOption('family');
+await page.locator('#name').fill('Fiction');
+await page.locator('#msg').fill('<script>fictional test</script>');
+await page.locator('#make button').click();
+await page.locator('#guess').fill('FICTION');await page.locator('#guessForm button').click();
+assert.match(await page.locator('#sender').innerText(),/Fiction/);
+assert.equal(await page.locator('#message').innerText(),'<script>fictional test</script>');
+assert.equal(await page.locator('#gift').isVisible(),false);
+await page.evaluate(()=>{Object.defineProperty(navigator,'share',{value:undefined,configurable:true});Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true});});
+await page.locator('#share').click();
+const link=new URL(await page.locator('#shareLink').inputValue());assert.equal(link.search,'?card=family');assert.equal(link.hash,'');assert(!link.href.includes('Fiction'));
+await page.locator('#edit').click();assert.equal(await page.locator('#name').inputValue(),'Fiction');
+await page.goto(base+'whosent-create.html#'+encodeURIComponent('legacy fictional payload'));await page.waitForURL('**/whosent.html?create=1');assert(await page.locator('#creator').isVisible());
+assert.equal(errors.length,0,errors.join('; '));
+console.log('Mobile browser smoke: PASS (fictional sample, duplicate letters, clues, reveal, creator, literal text, safe link, legacy redirect, layout)');
+} finally {await browser.close()}
