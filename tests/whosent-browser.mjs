@@ -5,15 +5,27 @@ const browser=await chromium.launch({headless:true});
 try {
 const page=await browser.newPage({viewport:{width:375,height:812},isMobile:true,hasTouch:true});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
-await page.goto(base+'whosent.html?trial=1');
+await page.goto(base+'whosent.html');
 assert(await page.locator('#trial').isVisible());
 assert.equal(await page.locator('#trial a').count(),4);
+assert.equal(await page.locator('.cover h1').innerText(),'Send a little Christmas magic');
+assert.equal(await page.locator('#trial a').first().innerText(),'Create a Christmas card');
 await page.locator('#trial a').first().click();
+assert(await page.locator('#creator').isVisible());
+assert.equal(await page.locator('.cover h1').innerText(),'Send a little Christmas magic');
+await page.goto(base+'whosent.html?trial=1');
+await page.locator('#trial a[href="?card=friend"]').click();
+assert.equal(await page.locator('.cover h1').innerText(),'With love at Christmas');
+await page.locator('#guess').fill('A');await page.locator('#guessForm button').click();
+assert.match(await page.locator('#status').innerText(),/exactly 4 letters/);
+assert.equal(await page.locator('.tile').count(),0);
 assert.match(await page.locator('#clue').innerText(),/Clue 1/);
 await page.locator('#guess').fill('AAAA');await page.locator('#guessForm button').click();
 assert.equal(await page.locator('.tile.exact').count(),1);
 assert.equal(await page.locator('.tile.near').count(),0);
-await page.locator('#next').click();assert.match(await page.locator('#clue').innerText(),/Clue 2/);
+await page.locator('#guess').fill('ZZZZ');await page.locator('#guessForm button').click();
+assert.match(await page.locator('#clue').innerText(),/Clue 2/);
+await page.locator('#next').click();assert.match(await page.locator('#clue').innerText(),/Clue 3/);
 await page.locator('#skip').click();assert.match(await page.locator('#sender').innerText(),/Alex/);assert(await page.locator('#gift').isVisible());
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 await page.locator('#own').click();assert(await page.locator('#creator').isVisible());
@@ -40,6 +52,9 @@ await page.locator('#edit').click();assert.equal(await page.locator('#name').inp
 const recipient=await page.context().newPage();
 await recipient.goto(link.href);
 assert.equal(await recipient.locator('.cover h1').innerText(),'Thinking of you this Christmas');
+await recipient.locator('#guess').fill('LLLLL');await recipient.locator('#guessForm button').click();
+assert.equal(await recipient.locator('.tile.exact').count(),2);
+assert.equal(await recipient.locator('.tile.near').count(),0);
 await recipient.locator('#skip').click();
 assert.match(await recipient.locator('#sender').innerText(),/Molly/);
 assert(await recipient.locator('#gift').isVisible());
@@ -49,6 +64,13 @@ assert.equal(await recipient.locator('.cover h1').innerText(),'With love at Chri
 await recipient.locator('#skip').click();
 assert.equal(await recipient.locator('#gift').isVisible(),false);
 await recipient.close();
+for(const width of [320,390]){
+  await page.setViewportSize({width,height:812});
+  for(const route of ['', '?create=1', '?card=family']){
+    await page.goto(base+'whosent.html'+route);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Overflow at ${width}px ${route}`);
+  }
+}
 await page.goto(base+'whosent-create.html#'+encodeURIComponent('legacy fictional payload'));await page.waitForURL('**/whosent.html?create=1');assert(await page.locator('#creator').isVisible());
 assert.equal(errors.length,0,errors.join('; '));
 console.log('Mobile browser smoke: PASS (fictional sample, duplicate letters, clues, reveal, creator, literal text, safe share options and recipient roundtrip, legacy redirect, layout)');
