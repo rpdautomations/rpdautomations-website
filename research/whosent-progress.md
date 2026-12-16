@@ -27,3 +27,8 @@ No real messages, vouchers or payments until secure storage and abuse controls a
 ## 16 December 2026 — 13:14 UTC release checkpoint
 - CI run 49784294634 at d8c0b11: local Chromium mobile smoke PASS (fictional sample, duplicate letters, clues, reveal, creator, literal text, safe sharing and recipient roundtrip, legacy redirect, layout). Deployed smoke FAIL at tests/whosent-browser.mjs:12: actual 'With love at Christmas', expected 'Send a little Christmas magic'. This confirms stale live content rather than a local regression.
 - Render still listed 10481c5 live. Triggered redeployment of unchanged d8c0b11 after hours of missed auto-deploys: dep-dch8te1ksfps738tjp9g accepted at 13:14:32 UTC, building. Verify live status then rerun failed CI job; do not weaken assertions. Root cause of missed auto-deploy remains unknown. No expenditure or revenue established. No outreach or real gifts.
+
+## 16 December 2026 — 14:11 UTC release checkpoint
+- Render confirms deployment dep-dch8te1ksfps738tjp9g of d8c0b11a7f243fbe0b19bd3be187a349d0fd114f reached live at 13:14:38 UTC. This verifies release metadata, not browser behavior.
+- Requested rerun of failed browser workflow 49784294634; GitHub returned success=true. Immediate jobs lookup returned an empty jobs array, so no new browser pass claimed. Public search returned no results. Next: inspect rerun jobs and logs before inviting testers.
+- No new expenditure, outreach or verified revenue. Auto-deploy root cause unresolved. Preserve fictional-only restrictions.
