@@ -16,3 +16,10 @@
 
 ## Commercial gate
 No real messages, vouchers or payments until secure storage and abuse controls are implemented. No verified sales or new expenditure established this run. Next: verify live browser journey, then consent-based demand test. RotationQuote and Availo unchanged.
+
+## 16 December 2026 — 06:40 UTC execution checkpoint
+- Retrieved current main 02c9816affd1eeca55e133e137c6471f0d8ad2a7, product brief at pinned ref, source and current checkpoint. Confirmed sender-first landing and recipient-specific cover copy in source.
+- Browser run 49727530179 failed locally: AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Clue 1/. Input: '' at tests/whosent-browser.mjs:12:8. The test clicked the new creator-first CTA, then incorrectly expected a recipient clue. Deployed smoke step skipped.
+- Repaired test selectors and added explicit sender/recipient cover assertions, invalid-length and two-attempt clue checks, MOLLY/LLLLL duplicate test, and 320/390px overflow coverage in bb1642813bc1167c77ed6e64044cae6dcfbbd220. New run 49736949209 was in_progress at inspection; no pass claimed. See https://github.com/rpdautomations/rpdautomations-website/actions/runs/49736949209.
+- Render still configured main/autoDeploy=yes/commit; latest listed live deployment dep-dch1s1utlv9c73fn43bg, API-triggered, commit 10481c5ed44c957c9e45d16775f3a8d69f69ae17, finished 05:13:50 UTC. Sender-first 05:34 commit not listed. No root cause proven. Direct public retrieval returned "URL https://rpdautomations.onrender.com/whosent.html is not accessible via this tool." No new manual deploy immediately after push while auto-deploy enabled. Check new CI and Render history before release; if missed, investigate existing permitted zero-cost redeploy path for unchanged code.
+- Next: inspect new CI result/log and remedy remaining failures, establish current live code, then run opt-in trial. Product UX follow-up: offer return-to-edit and safe sample sharing without forcing creator to solve their own card. No new expenditure or verified revenue observed; no outreach, real gifts or payments. RotationQuote preserved.
