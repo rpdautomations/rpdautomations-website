@@ -5,6 +5,8 @@ on:
       - 'research/whosent-*-prototype.mjs'
       - 'research/whosent-postgres-*'
       - 'research/whosent-storage-schema.sql'
+      - 'whosent.html'
+      - 'research/whosent-live-smoke.mjs'
       - '.github/workflows/whosent-prototype.yml'
   workflow_dispatch:
 permissions:
@@ -20,3 +22,7 @@ jobs:
       - run: node research/whosent-http-prototype.mjs
       - run: node research/whosent-postgres-contract.test.mjs
       - run: node research/whosent-postgres-behaviour.test.mjs
+      - name: Smoke-test deployed WhoSent page
+        env:
+          WHOSENT_URL: https://rpdautomations.onrender.com/whosent.html
+        run: node research/whosent-live-smoke.mjs
