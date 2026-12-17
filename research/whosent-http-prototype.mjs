@@ -2,10 +2,14 @@
 import {createServer} from 'node:http';
 import assert from 'node:assert/strict';
 import {store} from './whosent-storage-prototype.mjs';
-export function server(s=store()) {
+export function server(s=store(), {limit=30, windowMs=60000, now=Date.now}={}) {
+  // Local prototype: global fixed-window budget, no spoofable proxy headers.
+  let start=now(), count=0;
   const app=createServer(async(req,res)=>{
     const reply=(status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data));};
     try {
+      if(now()-start>=windowMs){start=now();count=0;}
+      if(++count>limit){res.setHeader('Retry-After',String(Math.max(1,Math.ceil((windowMs-(now()-start))/1000))));return reply(429,{error:'Please try again later'});}
       const path=req.url;
       if(req.method==='POST' && path==='/cards'){
         if(req.headers['content-type']!=='application/json') return reply(415,{error:'JSON required'});
@@ -24,7 +28,7 @@ export function server(s=store()) {
   app.requestTimeout=5000;app.headersTimeout=5000;return app;
 }
 // Integration assertions; run node research/whosent-http-prototype.mjs
-const app=server();await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve));
+let clock=0;const app=server(store(),{limit:7,now:()=>clock});await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve));
 try{
  const base='http://127.0.0.1:'+app.address().port;
  const post=data=>fetch(base+'/cards',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
@@ -36,7 +40,9 @@ try{
  assert.equal((await fetch(url,{method:'DELETE',headers:{'x-revoke-key':a.revoke}})).status,200);
  assert.equal((await fetch(url)).status,404);
  assert.equal((await post({sample:'x'.repeat(600)})).status,413);
+ const limited=await post({sample:'holly'});assert.equal(limited.status,429);assert.equal(limited.headers.get('retry-after'),'60');
+ clock=60000;assert.equal((await post({sample:'holly'})).status,201);
  console.log('fictional HTTP integration checks passed');
 }finally{app.closeAllConnections();await new Promise(resolve=>app.close(resolve));}
 // Deliberately no public report endpoint until abuse-resistant moderation exists.
-// No durable storage, rate limiting, TLS or public deployment authorization.
+// No durable storage, distributed rate limiting, TLS or public deployment authorization.
