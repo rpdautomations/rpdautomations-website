@@ -69,3 +69,13 @@ No real messages, vouchers or payments until secure storage and abuse controls a
 - Commercial status unchanged: no new outreach, respondents, customers, sales or expenditure. Next commercial work should be opt-in trial recruitment via an authorized channel, not more speculative pricing claims. Availo and RotationQuote unchanged.
 
 - Follow-up Actions run 50073588313 appeared after the initial empty lookup. Job 154375238773 reports storage, HTTP and new PostgreSQL static contract test steps all completed with conclusion=success; post-checkout cleanup was still in_progress at final poll, so overall job conclusion not yet claimed. Run: https://github.com/rpdautomations/rpdautomations-website/actions/runs/50073588313.
+
+
+## 17 December 2026 — 16:16 UTC automation checkpoint
+- Execution-first inspection completed: retrieved pinned product brief, current progress log, main commit 2f41957, active CI workflow, adapter and behavioural tests.
+- Verified GitHub Actions run 50086043367 for commit 3cf19b3 completed success. Job 154419252522 succeeded; all four commands passed: storage prototype, HTTP prototype, PostgreSQL source-contract test and PostgreSQL fake-pool behavioural test. This is an offline deterministic fake-pool test, NOT live PostgreSQL integration or production persistence verification. Run: https://github.com/rpdautomations/rpdautomations-website/actions/runs/50086043367.
+- Reviewed adapter and fake pool. Current test covers create/read/revoke, invalid input, rollback and release; it does not exercise concurrent transactions, expiry under real database time, report/takedown or actual SQL semantics. Adapter remains an offline injected-pool prototype, no real pg driver or database provisioned.
+- Current repository main checkpoint at start: 2f41957af89be88af0605126fde62a286186e4a5. Existing behavioural test and workflow commits: 7680437 and 3cf19b3. No new code change made this run; the tangible completion was retrieving and verifying the previously pending full CI result.
+- No Render deployment, public browser verification, opt-in recruitment, participants, customers, payments or verified revenue this run. Auto-deploy root cause remains unresolved. No real messages, voucher codes or private card content accepted.
+- Next: add deterministic concurrent-capacity/locking tests or obtain an explicitly zero-cost disposable PostgreSQL integration environment without provisioning chargeable resources; then prioritize the already-documented opt-in tester recruitment and live mobile browser acceptance. Do not overstate fake-pool tests as PostgreSQL integration.
+- No expenditure or owner action required. Availo and RotationQuote unchanged.
