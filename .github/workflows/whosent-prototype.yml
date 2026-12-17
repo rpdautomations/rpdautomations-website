@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'research/whosent-*-prototype.mjs'
+      - 'research/whosent-postgres-*'
+      - 'research/whosent-storage-schema.sql'
       - '.github/workflows/whosent-prototype.yml'
   workflow_dispatch:
 permissions:
@@ -16,3 +18,4 @@ jobs:
       - run: node --version
       - run: node research/whosent-storage-prototype.mjs
       - run: node research/whosent-http-prototype.mjs
+      - run: node research/whosent-postgres-contract.test.mjs
