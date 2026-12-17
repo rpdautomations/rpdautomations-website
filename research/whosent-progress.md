@@ -53,3 +53,7 @@ No real messages, vouchers or payments until secure storage and abuse controls a
 ## 17 December 2026 — 11:12 UTC backend checkpoint
 - Offline prototype workflow 50030233180 completed success at b20f956. Added global fixed-window request budget (30/minute default), HTTP 429 and Retry-After, deterministic reset assertions in 8316748. Local-only; global budget can deny legitimate users and is not production abuse protection. New CI status at inspection: {"result":{"workflow_runs":[]}}.
 - Render free documentation reconfirmed ephemeral storage and potential usage charges. No provisioning or deployment requested. No new outreach or verified revenue. Next: verify new CI, implement durable adapter offline, establish authorized opt-in distribution. No real content or payments.
+
+## 17 December 2026 — 12:13 UTC
+- Rate-limit workflow 50039600529 completed success at 8316748. Added offline PostgreSQL schema with fictional preset constraint, hashed revocation credential and expiry index in 2009d8ae590b969e1300048a50bc84f22c799ec4. Schema not executed; adapter and transaction tests pending.
+- Render latest live remains 9c4c78d, API-triggered; auto-deploy root cause unresolved. Free hosting documentation reconfirmed storage and billing limitations. No provisioning, new browser test, outreach or verified sales. Next: implement transactional adapter and establish permitted recruitment channel; no real content or payments.
