@@ -14,7 +14,7 @@ permissions:
 jobs:
   fictional-checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - run: node --version
@@ -22,6 +22,20 @@ jobs:
       - run: node research/whosent-http-prototype.mjs
       - run: node research/whosent-postgres-contract.test.mjs
       - run: node research/whosent-postgres-behaviour.test.mjs
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Start local static preview
+        run: python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/whosent-http.log 2>&1 &
+      - name: Exercise creator and recipient journeys in Chromium
+        env:
+          WHOSENT_BASE: http://127.0.0.1:8765/
+        run: node tests/whosent-browser.mjs
+      - name: Exercise the deployed creator and recipient journeys in Chromium
+        env:
+          WHOSENT_BASE: https://rpdautomations.onrender.com/
+        run: node tests/whosent-browser.mjs
       - name: Smoke-test deployed WhoSent page
         env:
           WHOSENT_URL: https://rpdautomations.onrender.com/whosent.html
