@@ -1,0 +1,21 @@
+// Static contract checks for the offline PostgreSQL adapter; no database is provisioned.
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const adapter = await readFile(new URL('./whosent-postgres-adapter.mjs', import.meta.url), 'utf8');
+const schema = await readFile(new URL('./whosent-storage-schema.sql', import.meta.url), 'utf8');
+assert.match(schema, /sample IN \('robin','holly'\)/);
+assert.match(schema, /revoke_digest bytea NOT NULL CHECK \(octet_length\(revoke_digest\)=32\)/);
+assert.match(schema, /expires_at timestamptz NOT NULL/);
+assert.match(schema, /reported boolean NOT NULL DEFAULT false/);
+assert.match(adapter, /randomBytes\(32\)/);
+assert.match(adapter, /createHash\('sha256'\)/);
+assert.match(adapter, /LOCK TABLE whosent_cards IN SHARE ROW EXCLUSIVE MODE/);
+assert.match(adapter, /await c\.query\('BEGIN'\)/);
+assert.match(adapter, /await c\.query\('COMMIT'\)/);
+assert.match(adapter, /await c\.query\('ROLLBACK'\)/);
+assert.match(adapter, /c\.release\(\)/);
+assert.match(adapter, /expires_at > CURRENT_TIMESTAMP AND NOT reported/);
+assert.match(adapter, /WHERE id=\$1 AND revoke_digest=\$2/);
+assert.match(adapter, /\['robin','holly'\]/);
+assert.doesNotMatch(adapter, /private message|voucher code|payment processing/i);
+console.log('PostgreSQL adapter/schema static contract checks passed (no live database exercised)');
