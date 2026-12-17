@@ -19,3 +19,4 @@ jobs:
       - run: node research/whosent-storage-prototype.mjs
       - run: node research/whosent-http-prototype.mjs
       - run: node research/whosent-postgres-contract.test.mjs
+      - run: node research/whosent-postgres-behaviour.test.mjs
