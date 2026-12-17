@@ -1,0 +1,18 @@
+name: WhoSent offline prototype checks
+on:
+  push:
+    paths:
+      - 'research/whosent-*-prototype.mjs'
+      - '.github/workflows/whosent-prototype.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fictional-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --version
+      - run: node research/whosent-storage-prototype.mjs
+      - run: node research/whosent-http-prototype.mjs
