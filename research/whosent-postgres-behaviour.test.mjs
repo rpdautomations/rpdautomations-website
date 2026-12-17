@@ -72,3 +72,12 @@ assert.equal(pool.released,2,'client must be released after rollback');
 assert.equal(await store.read('../invalid'),null);
 assert.equal(await store.revoke('not-a-token','not-a-token'),false);
 console.log('PostgreSQL adapter behavioural tests passed: create/read/revoke, invalid input, rollback and client release (fake pool; no live PostgreSQL exercised)');
+
+// Serialized capacity guard: 100 live rows are allowed; the next creation is rejected.
+const capacityPool=new FakePool();
+const capacityStore=postgresStore(capacityPool);
+for(let i=0;i<100;i++) await capacityStore.create(i%2===0?'robin':'holly');
+await assert.rejects(()=>capacityStore.create('robin'),/capacity/);
+assert.equal(capacityPool.rows.size,100,'capacity rejection must not insert an extra card');
+assert.equal(capacityPool.released,101,'capacity rejection must release its transaction client');
+console.log('Capacity boundary passed: 100 accepted, 101st rejected (sequential fake pool; PostgreSQL locking still requires live integration)');
