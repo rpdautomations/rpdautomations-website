@@ -6,6 +6,7 @@ on:
       - 'research/whosent-postgres-*'
       - 'research/whosent-storage-schema.sql'
       - 'whosent.html'
+      - 'tests/whosent-browser.mjs'
       - 'research/whosent-live-smoke.mjs'
       - '.github/workflows/whosent-prototype.yml'
   workflow_dispatch:
