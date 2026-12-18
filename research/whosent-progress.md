@@ -191,3 +191,12 @@ No real messages, vouchers or payments until secure storage and abuse controls a
 - Commercial status unchanged: 0 verified testers, 0 feedback responses, 0 customers, £0 verified revenue, £0 new expenditure. No real card content, voucher codes or payments.
 - Next: use the session script only after an authorised, permitted channel publishes the invitation; then report denominators and actual observed outcomes. Technical follow-up: add Playwright checks for feedback/report controls and clarify the exact deployment identity if fresh Render metadata is available. Do not expand backend scope absent customer evidence.
 - Availo remains separate; RotationQuote assets preserved with commercial work discontinued. No owner action required for the new research artifact; publication of the invitation remains an owner-controlled action.
+
+## 18 December 2026 — feedback and reporting acceptance assertions
+- Execution-first inspection: fetched latest main-branch progress log, pinned product brief, workflow, current Playwright test and live page source before selecting work.
+- Added browser assertions in tests/whosent-browser.mjs for required journey/intent/price responses, the 500-character optional feedback limit, explicit email-send and email-visibility disclosures, and the visible unwanted-content report mailto link.
+- These assertions verify the current consent/disclosure UX without sending email, submitting data or introducing tracking. Reporting remains a user-initiated email draft, not automated moderation; feedback remains a user-initiated email draft, not an intake database.
+- Workflow already runs this browser suite against local preview and public Render. A new CI run is required to verify the added assertions; no result is claimed yet.
+- Commercial status remains 0 verified testers, 0 responses, 0 customers and £0 verified revenue. Recruitment invitation remains unpublished; no outreach or social posting performed.
+- Next: inspect the new GitHub Actions run; fix any real failure without weakening assertions. Then resolve deployment identity and proceed to opt-in recruitment when an authorised channel is available. No private card content, voucher codes, payments or spend.
+- Availo separate; RotationQuote assets preserved.
