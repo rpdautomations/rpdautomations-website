@@ -41,6 +41,17 @@ await page.locator('#skip').click();assert.match(await page.locator('#sender').i
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 await page.locator('#own').click();assert(await page.locator('#creator').isVisible());
 assert(await page.locator('#journey').isVisible());assert(await page.locator('#intent').isVisible());
+assert(await page.locator('#price').isVisible());
+assert.equal(await page.locator('#journey').getAttribute('required'),'');
+assert.equal(await page.locator('#intent').getAttribute('required'),'');
+assert.equal(await page.locator('#price').getAttribute('required'),'');
+assert.equal(await page.locator('#comment').getAttribute('maxlength'),'500');
+assert.match(await page.locator('#feedback').innerText(),/nothing is sent until you choose to send/i);
+assert.match(await page.locator('#feedback').innerText(),/email address will be visible/i);
+const report=page.locator('footer a[href^="mailto:"][href*="demo%20report"]');
+assert.equal(await report.count(),1);
+assert.equal(await report.innerText(),'Report unwanted content');
+
 await page.goto(base+'whosent.html?create=1');
 await page.locator('#template').selectOption('family');
 await page.locator('#name').fill('Fiction');
