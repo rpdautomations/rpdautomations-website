@@ -1,4 +1,4 @@
-name: WhoSent offline prototype checks
+name: WhoSent prototype and deployment checks
 on:
   push:
     paths:
@@ -12,8 +12,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+
 jobs:
-  fictional-checks:
+  local-prototype-and-browser:
+    name: Source checks and local Chromium journey
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -33,7 +35,18 @@ jobs:
         env:
           WHOSENT_BASE: http://127.0.0.1:8765/
         run: node tests/whosent-browser.mjs
-      - name: Exercise the deployed creator and recipient journeys in Chromium
+
+  deployed-browser-and-page-smoke:
+    name: Deployed Chromium journey and page smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Exercise deployed creator and recipient journeys in Chromium
         env:
           WHOSENT_BASE: https://rpdautomations.onrender.com/
         run: node tests/whosent-browser.mjs
