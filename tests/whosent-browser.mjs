@@ -23,6 +23,10 @@ assert.equal(await page.locator('#inviteLink').inputValue(),new URL('whosent.htm
 await page.goto(base+'whosent.html');
 await page.locator('#trial a').first().click();
 assert(await page.locator('#creator').isVisible());
+for (const id of ['template','name','c1','c2','c3','msg','voucher']) {
+  assert.equal(await page.locator('label[for="'+id+'"]').count(),1,`creator control ${id} must have a visible associated label`);
+}
+assert.equal(await page.getByLabel('Fictional sender nickname').count(),1);
 assert.equal(await page.locator('.cover h1').innerText(),'Send a little Christmas magic');
 await page.goto(base+'whosent.html?trial=1');
 await page.locator('#trial a[href="?card=friend"]').click();
