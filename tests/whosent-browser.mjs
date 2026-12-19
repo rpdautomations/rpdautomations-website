@@ -74,7 +74,7 @@ const link=new URL(await page.locator('#shareLink').inputValue());
 assert.equal(link.origin,new URL(base).origin);
 assert.equal(link.pathname,new URL('whosent.html',base).pathname);
 assert.deepEqual([...link.searchParams.entries()],[['card','family'],['g','2'],['gift','1']]);
-assert.equal(link.hash,'');assert(!link.href.includes('Fiction'));assert(!link.href.includes('fictional%20test'));for(const privateText of ['A fictional family clue','A second private clue','A third private clue'])assert(!decodeURIComponent(link.href).includes(privateText),`private clue leaked into share URL: ${privateText}`);
+assert.equal(link.hash,'');assert(!link.href.includes('Fiction'));assert(!link.href.includes('fictional%20test'));for(const privateText of ['We have shared many Christmas dinners.','I always ask for another mince pie.','My name begins with M.'])assert(!decodeURIComponent(link.href).includes(privateText),`private clue leaked into share URL: ${privateText}`);
 await page.locator('#edit').click();assert.equal(await page.locator('#name').inputValue(),'Fiction');
 const recipientContext=await browser.newContext({viewport:{width:375,height:812},isMobile:true,hasTouch:true});
 const recipient=await recipientContext.newPage();recipient.on('pageerror',e=>errors.push(e.message));
