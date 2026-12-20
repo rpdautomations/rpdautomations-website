@@ -10,13 +10,13 @@ Make the first 5–8 voluntary sessions easy to run without paid tools, tracking
 
 > I'm testing a free Christmas-card idea called WhoSent. It lets someone send a heartfelt greeting with a few clues so the recipient can guess who sent it. The current version is only a fictional preview, not a way to send real private messages or gifts.
 >
-> I'm looking for a handful of adults willing to spend about 10 minutes trying it on their phone or computer and telling me honestly what is confusing or appealing. No signup, purchase or personal details are needed. Please only respond if you'd genuinely like to help. [Insert the public demo URL.]
+> I'm looking for a handful of adults willing to spend about 10 minutes trying it on their phone or computer and telling me honestly what is confusing or appealing. No signup, purchase or personal details are needed. Please only respond if you'd genuinely like to help. https://rpdautomations.onrender.com/whosent.html
 
 Publish only where the group/page rules allow research invitations and the audience has welcomed this kind of post. Do not post repeatedly, tag people, scrape members, or send unsolicited direct messages. If a moderator's permission is required, obtain it first. Remove the link or stop inviting if asked.
 
 ## Personal invitation (only after explicit permission)
 
-> Thanks for offering to help test my Christmas-card prototype. Here's the fictional demo: [public demo URL]. It takes around 10 minutes. Please use made-up names and messages only; the current version cannot securely send personal cards. It's completely fine to stop whenever you like. If you prefer not to take part after all, no problem.
+> Thanks for offering to help test my Christmas-card prototype. Here's the fictional demo: https://rpdautomations.onrender.com/whosent.html. It takes around 10 minutes. Please use made-up names and messages only; the current version cannot securely send personal cards. It's completely fine to stop whenever you like. If you prefer not to take part after all, no problem.
 
 Send once to the person who agreed. Do not chase a non-response.
 
