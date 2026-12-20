@@ -105,6 +105,14 @@ await recipient.goto(base+'whosent.html?card=friend&g=99&gift=0');
 assert.equal(await recipient.locator('.cover h1').innerText(),'With love at Christmas');
 await recipient.locator('#skip').click();
 assert.equal(await recipient.locator('#gift').isVisible(),false);
+// Unrecognised URL fields must never become card content or override the safe preset.
+await recipient.goto(base+'whosent.html?card=unknown&g=999&gift=1&name=PrivateSender&message=PrivateMessage&clue=PrivateClue');
+assert.equal(await recipient.locator('.cover h1').innerText(),'With love at Christmas');
+await recipient.locator('#skip').click();
+assert.match(await recipient.locator('#sender').innerText(),/Alex/);
+assert(!((await recipient.locator('#message').innerText()).includes('PrivateMessage')));
+assert(!((await recipient.locator('#clue').innerText()).includes('PrivateClue')));
+assert.equal(await recipient.locator('#gift').isVisible(),true,'unknown card falls back to the safe friend sample');
 await recipientContext.close();
 for(const width of [320,390]){
   await page.setViewportSize({width,height:812});
