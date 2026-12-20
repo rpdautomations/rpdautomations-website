@@ -24,7 +24,7 @@ await page.goto(base+'whosent.html');
 await page.locator('#trial a').first().click();
 assert(await page.locator('#creator').isVisible());
 for (const id of ['template','name','c1','c2','c3','msg','voucher']) {
-  assert.equal(await page.locator('label[for="'+id+'"]').count(),1,`creator control ${id} must have a visible associated label`);
+  const control=page.locator("#"+id); const explicitLabel=page.locator('label[for="'+id+'"]'); const wrappingLabel=control.locator("xpath=ancestor::label"); assert.equal(await explicitLabel.count()+await wrappingLabel.count(),1,`creator control ${id} must have exactly one associated label`);
 }
 assert.equal(await page.getByLabel('Fictional sender nickname').count(),1);
 assert.equal(await page.locator('.cover h1').innerText(),'Send a little Christmas magic');
