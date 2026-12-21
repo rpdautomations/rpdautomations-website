@@ -48,19 +48,30 @@ Report denominators. Separate observed behaviour from self-reported intent. A sh
 - Consider a small price test only after repeated independent use and clear willingness-to-pay evidence; disclose that checkout is not yet available.
 - Real private gifts require secure server-side storage, access controls, retention/deletion policy, abuse-report intake and moderation process before launch.
 
+## Source-level findings (verified 21 December 2026)
+- Creator edits are held in browser memory and are not persisted to a server.
+- Share links encode only a preset card key, greeting selection and simulated-gift flag; they do not contain creator-entered names, clues or messages.
+- The in-page counters are local JavaScript variables used only to prepare an optional email draft. They are not transmitted as analytics and are not independent event measurements.
+- Feedback opens a prefilled email; nothing is sent automatically.
+- The report link is a generic mailto contact, not a moderated abuse-report intake.
+- The fictional demo boundary is therefore appropriate; do not accept real private gifts, confidential messages or real voucher codes.
+
 ## Current baseline (verified 21 December 2026)
 - Verified revenue: £0.
 - Paying customers: 0.
 - Independent testers / feedback responses: 0.
 - Expenditure: £0.
 - Production mobile journey: not verified in this run.
-- Analytics: no independent server-side creator/reveal analytics verified.
+- Independent server-side creator/reveal analytics: none verified.
 
 ## Deployment gate
-Render static service is configured for repository `rpdautomations/rpdautomations-website`, branch `main`, auto-deploy enabled, trigger `commit`. Its latest returned deployment is still commit `0b83525cd48d640072fccda931f73db8cbac4ef6`, trigger `api`, live from 2026-12-19 07:16 UTC. The GitHub repository's latest commit at inspection was `44f6ff90f8bd1d2e2b564e866138e52ce82abb77`. Render's returned event history has no later events. The service API does not expose GitHub webhook deliveries or historical connection authorisation. Do not force a deploy while auto-deploy is enabled; owner should inspect Render's Git connection and reauthorise only if explicitly prompted.
+Render service `srv-dcghm2uc6qcc73evaivg` is a static site connected to `rpdautomations/rpdautomations-website`, branch `main`, with `autoDeploy=yes` and `autoDeployTrigger=commit`. At 2026-12-21 05:20 UTC, the latest repository checkpoint inspected was `1d9da41f0a7866906f326481802d29cf012bbe9`; the latest returned Render deployment remains `0b83525cd48d640072fccda931f73db8cbac4ef6`, live from 2026-12-19 07:16 UTC and labelled trigger `api`.
+
+Render returned only nine deployment records, all labelled `api` or `manual`. The latest deployment's build/deploy event details show `manual=false`, `deployedByRender=false`, and a workspace user ID. This is not enough to establish whether the API-labelled deploy was initiated by a dashboard action, an integration or another API client. The service API does not expose GitHub webhook delivery records or historical connection authorisation. No subsequent commit/build/deploy events were returned. Do not force a deploy while auto-deploy is enabled; owner should inspect the Render Git connection and reauthorise only if explicitly prompted.
 
 ## Next actions
-1. Resolve Render Git connection / webhook delivery and verify a harmless documentation push triggers deployment.
-2. Run the mobile QA checklist against production.
-3. Recruit a small opt-in tester group and record aggregate results using the definitions above.
-4. Reassess the product based on observed task completion and repeated independent feedback, not reach.
+1. Owner inspects Render Git connection / any explicit reauthorisation prompt; do not disconnect or broaden permissions.
+2. Obtain webhook delivery evidence or perform an authorised harmless push test, then verify a new Render deployment.
+3. Run the mobile QA checklist against production.
+4. Recruit a small opt-in tester group and record aggregate results using the definitions above.
+5. Reassess the product based on observed task completion and repeated independent feedback, not reach.
