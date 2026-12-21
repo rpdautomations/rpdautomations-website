@@ -45,3 +45,12 @@ Status: manual production-browser verification outstanding. This checklist is a 
 - Feedback is voluntary email prepared by the visitor; counts shown are local session counts, not analytics.
 - No payments, real voucher redemption, user accounts, private message storage or verified sales exist.
 - Do not accept real confidential content or claim secure anonymity until server-side storage, access controls, retention, abuse handling and privacy terms are implemented and tested.
+
+## Source review — 21 December 2026, 03:14 UTC
+- Inspected whosent.html at main; blob SHA 9890ea64e73ab91260b35a6e24aa75fe66650b0a.
+- Confirmed the sender nickname, three clues and message are held in in-page JavaScript state for creator previews. Share generation serialises only the preset card key, greeting index and simulated-gift boolean; it does not serialise the creator's custom fields. This is the correct demo safety boundary and must be preserved.
+- Confirmed sender guesses must be alphabetic and match the answer length; feedback is generated client-side. Correct guess and explicit reveal are separate counted outcomes in local in-memory counters.
+- Confirmed feedback opens a visitor-controlled email draft. No server-side feedback intake or independently verifiable funnel analytics exists; local counters must never be presented as measured traffic or conversion.
+- Confirmed the report link is a generic mailto contact link, not a moderated reporting workflow. Do not describe it as a functioning abuse-report intake system.
+- Added explicit source-review findings so future changes can be checked against the actual implementation rather than relying on old descriptions.
+- No production browser test was performed in this review. Production still serves an older deployment commit; manual mobile acceptance remains blocked by deployment parity.
