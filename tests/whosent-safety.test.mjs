@@ -37,7 +37,7 @@ test('sender guesses provide letter-position feedback without exposing the answe
   assert.match(html, /function mark\(guess,answer\)/);
   assert.match(html, /marks\[i\]='exact'/);
   assert.match(html, /marks\[i\]='near'/);
-  assert.match(html, /marks\[i\]='absent'/);
+  assert.match(html, /Array\(answer\.length\)\.fill\('absent'\)/);
   assert.match(html, /id="rows" aria-live="polite"/);
 });
 
