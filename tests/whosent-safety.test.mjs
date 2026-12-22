@@ -26,3 +26,22 @@ test('shared gift is explicitly a simulation without redemption value', () => {
 test('feedback describes local counters as unverified, not analytics', () => {
   assert.match(html, /Local session counts \(self-reported, not verified analytics\)/);
 });
+
+test('recipient can skip the guessing journey and still reveal the card', () => {
+  assert.match(html, /\$\('skip'\)\.onclick=\(\)=>reveal\(false\)/);
+  assert.match(html, /id="reveal" hidden/);
+  assert.match(html, /id="message" class="message"/);
+});
+
+test('sender guesses provide letter-position feedback without exposing the answer early', () => {
+  assert.match(html, /function mark\(guess,answer\)/);
+  assert.match(html, /marks\[i\]='exact'/);
+  assert.match(html, /marks\[i\]='near'/);
+  assert.match(html, /marks\[i\]='absent'/);
+  assert.match(html, /id="rows" aria-live="polite"/);
+});
+
+test('recipient has a direct unwanted-content reporting route', () => {
+  assert.match(html, /Report unwanted content/);
+  assert.match(html, /mailto:rpdautomations@gmail\.com\?subject=WhoSent%20demo%20report/);
+});
