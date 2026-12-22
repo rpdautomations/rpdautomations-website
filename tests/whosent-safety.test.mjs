@@ -45,3 +45,17 @@ test('recipient has a direct unwanted-content reporting route', () => {
   assert.match(html, /Report unwanted content/);
   assert.match(html, /mailto:rpdautomations@gmail\.com\?subject=WhoSent%20demo%20report/);
 });
+
+test('public URL input cannot supply a sender name, clues or private message', () => {
+  assert.match(html, /params\.has\('card'\)/);
+  assert.match(html, /Object\.hasOwn\(presets,params\.get\('card'\)\)\?params\.get\('card'\):'friend'/);
+  assert.doesNotMatch(html, /params\.get\('(name|sender|clue|message|msg)'\)/);
+});
+
+test('mobile and keyboard accessibility essentials remain present', () => {
+  assert.match(html, /name="viewport"/);
+  assert.match(html, /:focus-visible/);
+  assert.match(html, /prefers-reduced-motion:reduce/);
+  assert.match(html, /aria-live="polite"/);
+  assert.match(html, /<label for="guess">/);
+});
