@@ -20,3 +20,8 @@
 - No outreach sent, no participants or feedback verified, no paying customers and £0 verified revenue. No spend, domain purchase, payment handling or real voucher use.
 - Feedback and abuse reporting are user-initiated email drafts, not analytics intake or automated moderation. Creator edits remain local-only; public share URLs use fictional preset/greeting/gift parameters only.
 - Next: confirm GitHub push workflow and Render deployment for `e60e540` / `883d289`, then run local and deployed Chromium acceptance. Only after that, use the prepared invitation through an authorised, permitted opt-in channel. Owner action: publish the invitation only if choosing to recruit; no action required for this code change.
+
+## CI follow-up
+- Push-triggered GitHub Actions were visible on re-check. Safety run `51462337076` completed success; its fictional-sharing regression test passed.
+- Browser smoke run `51462337097` and prototype/deployment run `51462337113` were still in progress at final poll. The second page/test push also produced browser run `51462345219` and prototype/deployment run `51462345182`, both still in progress. No Chromium pass or deployment pass is claimed until their final conclusions are retrieved.
+- The duplicate runs arose because the page and browser test were committed sequentially; allow both to finish rather than dispatching another run. Render deployment history still has no entry newer than the 22 Dec API deployment at the time of final poll.
