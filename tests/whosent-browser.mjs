@@ -38,6 +38,8 @@ assert.match(await page.locator('#clue').innerText(),/Clue 1/);
 await page.locator('#guess').fill('AAAA');await page.locator('#guessForm button').click();
 assert.equal(await page.locator('.tile.exact').count(),1);
 assert.equal(await page.locator('.tile.near').count(),0);
+assert.equal(await page.locator('.tiles').first().getAttribute('role'),'group');
+assert.match(await page.locator('.tiles').first().getAttribute('aria-label'),/Letter feedback for guess 1/);
 await page.locator('#guess').fill('ZZZZ');await page.locator('#guessForm button').click();
 assert.match(await page.locator('#clue').innerText(),/Clue 2/);
 await page.locator('#next').click();assert.match(await page.locator('#clue').innerText(),/Clue 3/);
