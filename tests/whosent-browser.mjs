@@ -55,6 +55,13 @@ assert.match(await page.locator('#feedback').innerText(),/email address will be 
 const report=page.locator('footer a[href^="mailto:"][href*="demo%20report"]');
 assert.equal(await report.count(),1);
 assert.equal(await report.innerText(),'Report unwanted content');
+assert.match(await report.getAttribute('href'),/^mailto:rpdautomations@gmail\.com\?subject=WhoSent%20demo%20report$/);
+assert.equal(await report.isVisible(),true,'recipient must be able to find the abuse-report route');
+for (const id of ['guessForm','next','skip','own']) {
+  const control=page.locator('#'+id);
+  if (id==='guessForm') assert.match(await control.locator('button').getAttribute('aria-label') || await control.locator('button').innerText(),/Guess the sender/i);
+  else assert.ok((await control.innerText()).trim().length>0,`${id} must have a visible accessible label`);
+}
 
 await page.goto(base+'whosent.html?create=1');
 await page.locator('#template').selectOption('family');
