@@ -59,6 +59,9 @@ assert.equal(await report.count(),1);
 assert.equal(await report.innerText(),'Report unwanted content');
 assert.match(await report.getAttribute('href'),/^mailto:rpdautomations@gmail\.com\?subject=WhoSent%20demo%20report$/);
 assert.equal(await report.isVisible(),true,'recipient must be able to find the abuse-report route');
+assert.match(await page.locator("#report-note").innerText(),/nothing is sent until you choose to send/i);
+assert.match(await page.locator("#report-note").innerText(),/does not provide automated moderation or takedown/i);
+assert.match(await report.getAttribute("aria-describedby"),/report-note/);
 for (const id of ['guessForm','next','skip','own']) {
   const control=page.locator('#'+id);
   if (id==='guessForm') assert.match(await control.locator('button').getAttribute('aria-label') || await control.locator('button').innerText(),/Guess the sender/i);
