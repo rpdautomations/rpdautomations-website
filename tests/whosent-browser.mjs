@@ -23,6 +23,13 @@ assert.equal(await page.locator('#inviteLink').inputValue(),new URL('whosent.htm
 await page.goto(base+'whosent.html');
 await page.locator('#trial a').first().click();
 assert(await page.locator('#creator').isVisible());
+const creatorForm=page.locator('#make');
+assert.equal(await creatorForm.evaluate(form=>form.checkValidity()),false,'empty creator form must not submit');
+await page.locator('#name').fill('A!');
+assert.equal(await creatorForm.evaluate(form=>form.checkValidity()),false,'sender nickname must reject punctuation');
+await page.locator('#name').fill('ABCDEFGHIJKLMNOP');
+assert.equal(await page.locator('#name').inputValue(),'ABCDEFGHIJKL','sender nickname must enforce its 12-character limit');
+await page.locator('#name').fill('Alex');
 for (const id of ['template','name','c1','c2','c3','msg','voucher']) {
   const control=page.locator("#"+id); const explicitLabel=page.locator('label[for="'+id+'"]'); const wrappingLabel=control.locator("xpath=ancestor::label"); assert.equal(await explicitLabel.count()+await wrappingLabel.count(),1,`creator control ${id} must have exactly one associated label`);
 }
