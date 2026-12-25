@@ -24,6 +24,7 @@ await page.goto(base+'whosent.html');
 await page.locator('#trial a').first().click();
 assert(await page.locator('#creator').isVisible());
 const creatorForm=page.locator('#make');
+for (const id of ['name','c1','c2','c3','msg']) await page.locator('#'+id).fill('');
 assert.equal(await creatorForm.evaluate(form=>form.checkValidity()),false,'empty creator form must not submit');
 await page.locator('#name').fill('A!');
 assert.equal(await creatorForm.evaluate(form=>form.checkValidity()),false,'sender nickname must reject punctuation');
